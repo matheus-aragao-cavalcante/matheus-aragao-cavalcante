@@ -30,7 +30,7 @@
 
 I build the layer between **raw operational data** and **decisions people can trust**: data models that are tested, documented, and version-controlled.
 
-Across **4+ years** in the public sector, higher education, and legislative operations, I have turned fragmented sources and manual workflows into governed analytical products. At the **City Hall of Fortaleza** I consolidated **10+ operational sources** into a **Microsoft Fabric lakehouse** (Bronze → Silver → Gold with PySpark and SQL), defined reusable integration patterns, and modeled the KPIs behind **5 departments, 23 monitored initiatives, and 14 stakeholder groups**, cutting recurring reporting effort by **80%**. Before that, I built BI and automation for Finance, HR, and Sales on top of ERP (TOTVS, Conta Azul) and CRM data.
+Across **4+ years** in data and BI roles, I have turned fragmented sources and manual workflows into governed analytical products. In my **current role** I consolidated **10+ operational sources** into a **Microsoft Fabric lakehouse** (Bronze → Silver → Gold with PySpark and SQL), defined reusable integration patterns, and modeled the KPIs behind **5 departments, 23 monitored initiatives, and 14 stakeholder groups**, cutting recurring reporting effort by **80%**. Before that, I built BI and automation for Finance, HR, and Sales on top of ERP (TOTVS, Conta Azul) and CRM data.
 
 My open-source work brings software-engineering discipline to analytics: **dbt** models with data tests, unit tests, and contracts; metrics defined once in a **semantic layer**; CI on every push; and the same models running on **DuckDB** locally and on **Databricks** (Unity Catalog, Delta Lake) in the cloud.
 
@@ -195,7 +195,7 @@ flowchart LR
 
 ---
 
-### 🏗️ Microsoft Fabric Lakehouse Platform · City Hall of Fortaleza (production)
+### 🏗️ Microsoft Fabric Lakehouse Platform · current role (production)
 
 The production platform behind my current role: an end-to-end **Microsoft Fabric** lakehouse that integrates **10+ heterogeneous sources** (REST APIs, Apps Script endpoints, Azure APIs, and spreadsheets) and processes them with **PySpark** and **SQL** across a **Medallion Architecture**, delivering governed, analysis-ready datasets.
 
@@ -283,7 +283,7 @@ Most Brazilian online stores push every payment through one gateway, yet each ga
 |:---|:---|:---:|:---|
 | **Senior Analytics Engineer**<br/><sub>official title: Senior IT Analyst</sub> | City Hall of Fortaleza | 08/2025 – Present | Microsoft Fabric lakehouse unifying 10+ sources · reusable ingestion and modeling patterns · KPIs for 5 departments and 14 stakeholder groups · 80% less reporting effort |
 | **Administrative Process Analyst — BI & Analytics** | Unichristus | 12/2024 – 08/2025 | BI for Finance, HR & Sales · TOTVS ERP integrations · Python / Apps Script automation (2 h/day of manual work eliminated) |
-| **Data Analyst** | ALECE — Ceará Legislative Assembly | 04/2024 – 11/2024 | Power BI operational dashboards · validation and categorization rules (40% fewer information bottlenecks) |
+| **Data Analyst** | ALECE | 04/2024 – 11/2024 | Power BI operational dashboards · validation and categorization rules (40% fewer information bottlenecks) |
 | **Data Analyst** | Javé Yirê Serviços | 04/2023 – 05/2024 | Conta Azul ERP data (payables, inventory, purchasing) modeled in Power BI · ~40% less manual data entry |
 | **BI Analyst** | Radiology Technicians' Union of Ceará | 11/2021 – 08/2022 | Financial reporting from CRM and spreadsheet data · ~70% less manual processing |
 
