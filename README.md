@@ -1,19 +1,23 @@
 <!-- ===================================================== -->
-<!--  HEADER                                                -->
-<!--  Replace every YOUR_USERNAME with your GitHub username -->
+<!--  PROFILE README · matheus-aragao-cavalcante           -->
+<!--  Positioning: Senior Analytics Engineer               -->
+<!--  Needs (already in the profile repo):                 -->
+<!--   - assets/bi-dashboard.svg                           -->
+<!--   - .github/workflows/snake.yml (writes the "output"  -->
+<!--     branch used by the snake animation)               -->
 <!-- ===================================================== -->
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:1B2838,100:F2C811&height=220&section=header&text=Matheus%20Arag%C3%A3o%20Cavalcante&fontSize=42&fontColor=FFFFFF&fontAlignY=36&animation=fadeIn&desc=Senior%20BI%20Developer%20%E2%80%A2%20Data%20Engineer&descSize=18&descAlignY=56" width="100%" alt="Header" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:1B2838,100:F2C811&height=220&section=header&text=Matheus%20Arag%C3%A3o%20Cavalcante&fontSize=42&fontColor=FFFFFF&fontAlignY=36&animation=fadeIn&desc=Senior%20Analytics%20Engineer%20%E2%80%A2%20dbt%20%C2%B7%20Databricks%20%C2%B7%20Microsoft%20Fabric&descSize=18&descAlignY=56" width="100%" alt="Matheus Aragão Cavalcante, Senior Analytics Engineer" />
 
 <a href="https://github.com/DenverCoder1/readme-typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=F2C811&center=true&vCenter=true&width=720&lines=Senior+BI+Developer+%26+Data+Engineer;Fragmented+data+%E2%86%92+scalable+data+products;Microsoft+Fabric+%E2%80%A2+Power+BI+%E2%80%A2+PySpark+%E2%80%A2+SQL;Bronze+%E2%86%92+Silver+%E2%86%92+Gold+%E2%86%92+Business+Impact" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=F2C811&center=true&vCenter=true&width=720&lines=Senior+Analytics+Engineer;Raw+data+%E2%86%92+tested+dbt+models+%E2%86%92+trusted+metrics;dbt+%E2%80%A2+Databricks+%E2%80%A2+Microsoft+Fabric+%E2%80%A2+SQL+%E2%80%A2+Python;Bronze+%E2%86%92+Silver+%E2%86%92+Gold+%E2%86%92+Business+Impact" alt="Typing SVG" />
 </a>
 
 <br/>
 
-<a href="https://linkedin.com/in/matheus2002ac"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="https://linkedin.com/in/matheus2002ac"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"/></a>
 <a href="https://portfolio-matheuss.netlify.app"><img src="https://img.shields.io/badge/Portfolio-F2C811?style=for-the-badge&logo=netlify&logoColor=black" alt="Portfolio"/></a>
 <a href="mailto:matheus2002ac@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 <img src="https://komarev.com/ghpvc/?username=matheus-aragao-cavalcante&color=F2C811&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views"/>
@@ -24,22 +28,57 @@
 
 ## ⚡ About Me
 
-I build the bridge between **raw operational data** and **executive decisions**.
+I build the layer between **raw operational data** and **decisions people can trust**: data models that are tested, documented, and version-controlled.
 
-With **4+ years** of experience across the public sector, higher education, and legislative operations, I turn fragmented data, disconnected systems, and manual workflows into **scalable data products, analytical applications, and decision-support solutions**. I design lakehouse architectures, ETL/ELT pipelines, and semantic models, and when a dashboard isn't enough, I build **React / Next.js applications** that put insights directly into business users' hands.
+Across **4+ years** in the public sector, higher education, and legislative operations, I have turned fragmented sources and manual workflows into governed analytical products. At the **City Hall of Fortaleza** I consolidated **10+ operational sources** into a **Microsoft Fabric lakehouse** (Bronze → Silver → Gold with PySpark and SQL), defined reusable integration patterns, and modeled the KPIs behind **5 departments, 23 monitored initiatives, and 14 stakeholder groups**, cutting recurring reporting effort by **80%**. Before that, I built BI and automation for Finance, HR, and Sales on top of ERP (TOTVS, Conta Azul) and CRM data.
+
+My open-source work brings software-engineering discipline to analytics: **dbt** models with data tests, unit tests, and contracts; metrics defined once in a **semantic layer**; CI on every push; and the same models running on **DuckDB** locally and on **Databricks** (Unity Catalog, Delta Lake) in the cloud.
 
 ```sql
--- whoami.sql  |  Microsoft Fabric Warehouse
-SELECT
-    'Matheus Aragão Cavalcante'                            AS name,
-    'Senior BI Developer & Data Engineer'                  AS role,
-    'Lakehouse · ETL/ELT · Semantic Models · BI Apps'      AS focus,
-    'Postgraduate in Data Engineering & AI (Xperiun)'      AS currently_learning,
-    'English (full professional) · Portuguese (native)'    AS languages,
-    'Remote & international opportunities'                 AS open_to
-FROM   career.gold_layer
-WHERE  business_impact > 0
-  AND  manual_work     = 0;
+-- models/marts/whoami.sql  ·  grain: one row (me)
+{{
+    config(
+        materialized = 'table',
+        tags         = ['profile', 'open_to_work']
+    )
+}}
+
+with experience as (
+    select * from {{ ref('fct_career_experience') }}
+),
+
+skills as (
+    select * from {{ ref('bridge_experience_skills') }}
+)
+
+select
+    'Matheus Aragão Cavalcante'                           as full_name,
+    'Senior Analytics Engineer'                           as role,
+    'dbt · Databricks · Microsoft Fabric · SQL · Python'  as core_stack,
+    'Raw sources → tested models → trusted metrics'       as focus,
+    'Postgraduate in Data Engineering & AI (Xperiun)'     as currently_learning,
+    'English (C2) · Portuguese (native)'                  as languages,
+    'Remote & international roles'                        as open_to,
+    count(distinct skills.skill_id)                       as skills_applied
+from experience
+inner join skills
+    on experience.experience_id = skills.experience_id
+where experience.business_impact > 0
+  and experience.manual_work = 0
+```
+
+```yaml
+# models/marts/_marts__models.yml
+models:
+  - name: whoami
+    description: "One row. Tested on every push."
+    columns:
+      - name: role
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Senior Analytics Engineer']
 ```
 
 ---
@@ -52,134 +91,189 @@ WHERE  business_impact > 0
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| <img src="https://img.shields.io/badge/%E2%86%93%2060%25-Manual%20Process%20Steps-3FB950?style=for-the-badge&labelColor=0D1117" /> | <img src="https://img.shields.io/badge/%E2%86%91%2090%25-Timekeeping%20Accuracy-3FB950?style=for-the-badge&labelColor=0D1117" /> | <img src="https://img.shields.io/badge/2h%20daily-Manual%20Work%20Eliminated-3FB950?style=for-the-badge&labelColor=0D1117" /> | <img src="https://img.shields.io/badge/%E2%86%93%2040%25-Info%20Bottlenecks-3FB950?style=for-the-badge&labelColor=0D1117" /> |
+| <img src="https://img.shields.io/badge/%E2%86%93%2080%25-Reporting%20Effort-3FB950?style=for-the-badge&labelColor=0D1117" alt="80% less recurring reporting effort" /> | <img src="https://img.shields.io/badge/10%2B-Sources%20Unified-3FB950?style=for-the-badge&labelColor=0D1117" alt="10+ operational sources unified in one lakehouse" /> | <img src="https://img.shields.io/badge/14-Stakeholder%20Groups-3FB950?style=for-the-badge&labelColor=0D1117" alt="14 stakeholder groups served" /> | <img src="https://img.shields.io/badge/%E2%86%93%2060%25-Manual%20Process%20Steps-3FB950?style=for-the-badge&labelColor=0D1117" alt="60% fewer manual process steps (BPMN process redesign at Unichristus)" /> |
 
 </div>
 
 ---
 
-## 🔄 Pipeline Running in Production
+## 🔄 What Runs on Every Push
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&duration=1800&pause=600&color=3FB950&background=0D1117&multiline=true&repeat=true&width=760&height=230&lines=%24+python+run_pipeline.py+--layer+all;%5BEXTRACT%5D+10%2B+sources+%E2%80%94+APIs%2C+Apps+Script%2C+Azure%2C+Sheets+%E2%9C%93;%5BBRONZE%5D++raw+data+landed+in+Delta+tables+%E2%9C%93;%5BSILVER%5D++PySpark+cleansing+%26+conformance+%E2%9C%93;%5BGOLD%5D++++governed+semantic+models+published+%E2%9C%93;%5BSERVE%5D+++Power+BI+%2B+Next.js+apps+refreshed+%E2%9C%93;%3E%3E+Pipeline+succeeded+%7C+reporting+effort+-80%25" alt="Pipeline terminal animation" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&duration=1800&pause=600&color=3FB950&background=0D1117&multiline=true&repeat=true&width=760&height=230&lines=%24+git+push+origin+main;%5BLINT%5D+++ruff+%2B+pytest+on+the+Python+extractors+%E2%9C%93;%5BDATA%5D+++deterministic+synthetic+sources+%E2%9C%93;%5BBRONZE%5D+dbt+run-operation+stage_landing+%E2%9C%93;%5BBUILD%5D++dbt+build+--target+ci+%28DuckDB%29+%E2%9C%93;%5BCOMPAT%5D+compile+for+Databricks+%2B+sqlglot+parse+%E2%9C%93;%3E%3E+All+checks+passed+%7C+dbt+docs+artifact+uploaded" alt="Terminal animation of the CI pipeline: lint, synthetic data, dbt build on DuckDB, Databricks compile check" />
+
+<sub>The GitHub Actions pipeline shared by my three open-source dbt projects.</sub>
 
 </div>
-
-
 
 ---
 
 ## 🚀 Featured Projects
 
-### 🏗️ Enterprise Lakehouse Analytics Platform
+> **Three open-source repos, one architecture.** Each one rebuilds, with dbt on Databricks, a kind of source I work with in real jobs: an **application database**, an **ERP**, and a **CRM**. Every company and record in them is fictional and generated synthetically.
 
-End-to-end **Microsoft Fabric** cloud data platform that integrates **10+ heterogeneous sources** through REST APIs, Apps Script endpoints, Azure APIs, and spreadsheets, processing data with **PySpark** and **SQL** across a **Medallion Architecture** to deliver governed, analysis-ready datasets.
+### 📱 Product Analytics · PostgreSQL → dbt → Databricks
 
-- 📉 **80% reduction** in recurring reporting time
-- 🧱 Bronze → Silver → Gold layers with standardized ingestion and modeling
-- 🗺️ Serves Power BI semantic models, APIs, and GeoJSON-based geospatial apps
+Product teams ask the same questions every week: are new users activating, who comes back, and is revenue growing or leaking? This project answers them from the PostgreSQL database of a fictional freemium fitness app. A Python extractor lands incremental changes as Parquet, dbt models them through Bronze, Silver, and Gold, and the marts deliver **activation, DAU/WAU/MAU and stickiness, retention cohorts, trial-to-paid conversion, MRR movements, and churn**, with the headline metrics defined once in the semantic layer on top of tested marts.
 
 ```mermaid
 flowchart LR
-    subgraph SRC["📥 Sources"]
-        A1["REST APIs"]
-        A2["Apps Script Endpoints"]
-        A3["Azure APIs"]
-        A4["Spreadsheets"]
-    end
+    SRC[("PostgreSQL<br/>app database")] -->|"Python · incremental"| LND["Parquet<br/>landing zone"]
+    LND -->|"dbt"| STG["Bronze → Silver<br/>staging + tests"]
+    STG --> GLD["Gold marts<br/>activation<br/>retention · MRR"]
+    GLD --> USE["Consumers<br/>product analytics"]
 
-    subgraph LH["🏗️ Microsoft Fabric Lakehouse"]
-        B[("🥉 Bronze<br/>Raw ingestion")]
-        S[("🥈 Silver<br/>Cleansed & conformed")]
-        G[("🥇 Gold<br/>Business-ready models")]
-    end
+    classDef src fill:#0D1117,stroke:#F2C811,color:#FFFFFF
+    classDef gold fill:#F2C811,stroke:#B8960C,color:#000000
+    class SRC src
+    class GLD gold
+```
 
-    subgraph SERVE["📊 Serving Layer"]
-        P["Power BI<br/>Semantic Models"]
-        W["React / Next.js<br/>Apps & APIs"]
-        GEO["GeoJSON<br/>Geospatial Apps"]
-    end
+<img src="https://img.shields.io/badge/dbt-FF694B?style=flat-square" alt="dbt" /> <img src="https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white" alt="Databricks" /> <img src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black" alt="DuckDB" /> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
 
-    SRC -->|"Pipelines · Notebooks"| B
-    B -->|"PySpark"| S
-    S -->|"SQL · Modeling"| G
-    G --> P
-    G --> W
-    G --> GEO
+<a href="https://github.com/matheus-aragao-cavalcante/product-analytics-postgres-dbt-databricks"><img src="https://img.shields.io/badge/View%20repo-%E2%86%92-F2C811?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117" alt="View repository: product-analytics-postgres-dbt-databricks" /></a>
 
-    classDef bronze fill:#CD7F32,stroke:#8B5A2B,color:#ffffff
+---
+
+### 🏭 ERP Analytics · Odoo → dbt → Databricks
+
+Finance and operations need one version of the truth for cash and stock. This project extracts a fictional wholesale distributor from **Odoo Community ERP** through its external API and models the full order-to-cash cycle: **AR aging, gross margin at cost of sale, inventory days of supply and stockouts, ABC (Pareto) classification, and working capital (DSO, DIO, DPO, cash conversion cycle)**. It is the open-source version of the ERP data work I did in production with TOTVS and Conta Azul.
+
+```mermaid
+flowchart LR
+    SRC[("Odoo ERP<br/>external API")] -->|"Python · incremental"| LND["Parquet<br/>landing zone"]
+    LND -->|"dbt"| STG["Bronze → Silver<br/>staging + tests"]
+    STG --> GLD["Gold marts<br/>order-to-cash<br/>AR · inventory"]
+    GLD --> USE["Consumers<br/>finance + ops<br/>DSO · DIO · DPO"]
+
+    classDef src fill:#0D1117,stroke:#F2C811,color:#FFFFFF
+    classDef gold fill:#F2C811,stroke:#B8960C,color:#000000
+    class SRC src
+    class GLD gold
+```
+
+<img src="https://img.shields.io/badge/dbt-FF694B?style=flat-square" alt="dbt" /> <img src="https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white" alt="Databricks" /> <img src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black" alt="DuckDB" /> <img src="https://img.shields.io/badge/Odoo-714B67?style=flat-square&logo=odoo&logoColor=white" alt="Odoo" /> <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+
+<a href="https://github.com/matheus-aragao-cavalcante/erp-analytics-odoo-dbt-databricks"><img src="https://img.shields.io/badge/View%20repo-%E2%86%92-F2C811?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117" alt="View repository: erp-analytics-odoo-dbt-databricks" /></a>
+
+---
+
+### 💼 Revenue Analytics · HubSpot → dbt → Databricks
+
+Sales leaders need to know whether the pipeline will hit the number before the quarter ends. This project pulls a fictional B2B SaaS company from the **HubSpot free CRM** API and models the lifecycle funnel (lead → MQL → sales-qualified lead → opportunity → customer): **stage conversion and time-in-stage, win rate, sales cycle, pipeline coverage against quota, weighted forecast, and sales velocity**. It is the modern take on the CRM financial reporting I built early in my career.
+
+```mermaid
+flowchart LR
+    SRC[("HubSpot CRM<br/>API")] -->|"Python · incremental"| LND["Parquet<br/>landing zone"]
+    LND -->|"dbt"| STG["Bronze → Silver<br/>+ snapshots"]
+    STG --> GLD["Gold marts<br/>funnel · pipeline<br/>win rate"]
+    GLD --> USE["Consumers<br/>sales + RevOps<br/>forecast"]
+
+    classDef src fill:#0D1117,stroke:#F2C811,color:#FFFFFF
+    classDef gold fill:#F2C811,stroke:#B8960C,color:#000000
+    class SRC src
+    class GLD gold
+```
+
+<img src="https://img.shields.io/badge/dbt-FF694B?style=flat-square" alt="dbt" /> <img src="https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white" alt="Databricks" /> <img src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black" alt="DuckDB" /> <img src="https://img.shields.io/badge/HubSpot-FF7A59?style=flat-square&logo=hubspot&logoColor=white" alt="HubSpot" /> <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+
+<a href="https://github.com/matheus-aragao-cavalcante/revenue-analytics-hubspot-dbt-databricks"><img src="https://img.shields.io/badge/View%20repo-%E2%86%92-F2C811?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117" alt="View repository: revenue-analytics-hubspot-dbt-databricks" /></a>
+
+---
+
+### 🧰 What all three repos ship with
+
+| Layer | What it shows |
+|:---|:---|
+| 📥 **Ingestion** | Python extractors with incremental watermarks, retries, and typed Parquet schemas as the landing contract |
+| 🧱 **Modeling** | Staging → intermediate → marts (dimensions and facts), incremental models (merge on Databricks, delete+insert on DuckDB), snapshots, adapter-portable SQL |
+| 🧪 **Quality** | Key and relationship tests, reconciliation tests, dbt unit tests, enforced contracts on the core marts |
+| 📏 **Metrics** | MetricFlow semantic models and metrics, plus a metric catalog in plain business language |
+| ⚙️ **Runtime** | DuckDB for local development and CI at zero cost · Databricks Free Edition (Unity Catalog, Delta Lake) as the cloud target |
+| 🚀 **CI/CD** | GitHub Actions on every push · Databricks Asset Bundle job for orchestration |
+
+---
+
+### 🏗️ Microsoft Fabric Lakehouse Platform · City Hall of Fortaleza (production)
+
+The production platform behind my current role: an end-to-end **Microsoft Fabric** lakehouse that integrates **10+ heterogeneous sources** (REST APIs, Apps Script endpoints, Azure APIs, and spreadsheets) and processes them with **PySpark** and **SQL** across a **Medallion Architecture**, delivering governed, analysis-ready datasets.
+
+- 📉 **80% less** recurring reporting effort
+- 🧱 Standardized, reusable ingestion and modeling patterns from Bronze to Gold
+- 🗺️ Serves Power BI semantic models, APIs, and GeoJSON geospatial apps for 14 stakeholder groups
+
+```mermaid
+flowchart LR
+    SRC["10+ sources<br/>REST · Azure<br/>Apps Script<br/>Sheets"] -->|"Pipelines · Notebooks"| B[("🥉 Bronze<br/>raw ingestion")]
+    B -->|"PySpark"| S[("🥈 Silver<br/>cleansed +<br/>conformed")]
+    S -->|"SQL · modeling"| G[("🥇 Gold<br/>business-ready")]
+    G --> P["Power BI<br/>semantic models"]
+    G --> W["React / Next.js<br/>apps + APIs"]
+    G --> GEO["GeoJSON<br/>geospatial apps"]
+
+    classDef bronze fill:#CD7F32,stroke:#8B5A2B,color:#FFFFFF
     classDef silver fill:#C0C0C0,stroke:#808080,color:#000000
     classDef gold fill:#F2C811,stroke:#B8960C,color:#000000
-    classDef serve fill:#0D1117,stroke:#F2C811,color:#ffffff
+    classDef serve fill:#0D1117,stroke:#F2C811,color:#FFFFFF
     class B bronze
     class S silver
     class G gold
-    class P,W,GEO serve
+    class SRC,P,W,GEO serve
 ```
 
-<img src="https://img.shields.io/badge/Microsoft%20Fabric-117865?style=flat-square" /> <img src="https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white" /> <img src="https://img.shields.io/badge/SQL-336791?style=flat-square" /> <img src="https://img.shields.io/badge/REST%20APIs-0D1117?style=flat-square" /> <img src="https://img.shields.io/badge/Delta%20Lake-00ADD4?style=flat-square" />
+<img src="https://img.shields.io/badge/Microsoft%20Fabric-117865?style=flat-square" alt="Microsoft Fabric" /> <img src="https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white" alt="PySpark" /> <img src="https://img.shields.io/badge/SQL-336791?style=flat-square" alt="SQL" /> <img src="https://img.shields.io/badge/Delta%20Lake-00ADD4?style=flat-square" alt="Delta Lake" /> <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square" alt="Power BI" /> <img src="https://img.shields.io/badge/REST%20APIs-0D1117?style=flat-square" alt="REST APIs" />
 
-<!-- Add the repository link here when public -->
+<sub>🔒 Built as employer work, so the source code is private.</sub>
 
 ---
 
-### 🤖 BI Reporting Automation — n8n, APIs & Power BI
+### 💳 AuroraStore · Payment Gateway Routing (Power BI)
 
-Automated BI workflow connecting **APIs, webhooks, spreadsheets, notification channels, and Power BI datasets**, integrated with **GitLab CI/CD** build pipelines, turning a manual refresh-validate-communicate cycle into a hands-off process.
+Most Brazilian online stores push every payment through one gateway, yet each gateway prices Pix, credit, and debit differently. Using **25,728 orders** from a fictional e-commerce (Jan 2025 to Sep 2026), I compared four no-monthly-fee gateways (Asaas, Mercado Pago, Inter PJ, and InfinitePay) at their standard public fees and simulated a routing rule that sends each order to the cheapest gateway for its payment method and ticket size. The repo ships the Power BI report, the DAX measures, and the dataset.
 
-- ⚙️ **60% fewer** refresh, validation, and communication steps
-- 🔔 Stakeholders notified automatically when data is ready
-- 🧪 Validation gates before every dataset refresh
+<img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square" alt="Power BI" /> <img src="https://img.shields.io/badge/DAX-0D1117?style=flat-square" alt="DAX" /> <img src="https://img.shields.io/badge/Financial%20Analysis-3FB950?style=flat-square" alt="Financial Analysis" /> <img src="https://img.shields.io/badge/Scenario%20Simulation-1B2838?style=flat-square" alt="Scenario Simulation" />
 
-```mermaid
-flowchart LR
-    T["⏱️ Schedule / Webhook"] --> N{{"⚙️ n8n Workflow"}}
-    A["🌐 REST APIs"] --> N
-    X["📄 Spreadsheets"] --> N
-    N --> V["✅ Data Validation"]
-    V --> R["📊 Power BI Dataset Refresh"]
-    R --> M["🔔 Stakeholder Notifications"]
-    CI["🦊 GitLab CI/CD"] -.-> N
-```
-
-<img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" /> <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" /> <img src="https://img.shields.io/badge/Webhooks-0D1117?style=flat-square" /> <img src="https://img.shields.io/badge/GitLab%20CI%2FCD-FC6D26?style=flat-square&logo=gitlab&logoColor=white" />
+<a href="https://github.com/matheus-aragao-cavalcante/AuroraStore"><img src="https://img.shields.io/badge/View%20repo-%E2%86%92-F2C811?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117" alt="View repository: AuroraStore" /></a>
 
 ---
 
-### 🖥️ Analytical Platform with Data Pipeline
+**Also built**
 
-**TypeScript** analytical web platform that integrates REST API data, embedded dashboards, KPI cards, and interactive analytical pages, taking insights **beyond traditional dashboard delivery** and into purpose-built tools for business users.
-
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" /> <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" /> <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" /> <img src="https://img.shields.io/badge/REST%20APIs-0D1117?style=flat-square" />
+- 🤖 **BI reporting automation** with n8n, APIs, webhooks, and GitLab CI/CD: 60% fewer refresh, validation, and communication steps.
+- 🖥️ **Analytical web platform** in TypeScript (React / Next.js) with REST API data, embedded dashboards, KPI cards, and interactive analytical pages.
 
 <p align="left">
-  <a href="https://portfolio-matheuss.netlify.app"><img src="https://img.shields.io/badge/See%20all%20case%20studies-%E2%86%92%20Portfolio-F2C811?style=for-the-badge&labelColor=0D1117" /></a>
+  <a href="https://portfolio-matheuss.netlify.app"><img src="https://img.shields.io/badge/See%20all%20case%20studies-%E2%86%92%20Portfolio-F2C811?style=for-the-badge&labelColor=0D1117" alt="See all case studies in my portfolio" /></a>
 </p>
 
 ---
 
 ## 🛠️ Tech Stack
 
-**📊 BI & Analytics**
+**🧱 Analytics Engineering**
 
-<img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" /> <img src="https://img.shields.io/badge/DAX-F2C811?style=for-the-badge&labelColor=0D1117" /> <img src="https://img.shields.io/badge/Power%20Query-217346?style=for-the-badge" /> <img src="https://img.shields.io/badge/Looker%20Studio-4285F4?style=for-the-badge&logo=looker&logoColor=white" /> <img src="https://img.shields.io/badge/Data%20Modeling-0D1117?style=for-the-badge" />
+<img src="https://img.shields.io/badge/dbt-FF694B?style=for-the-badge" alt="dbt" /> <img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge" alt="SQL" /> <img src="https://img.shields.io/badge/Data%20Modeling-0D1117?style=for-the-badge" alt="Data Modeling" /> <img src="https://img.shields.io/badge/Semantic%20Layer-1B2838?style=for-the-badge" alt="Semantic Layer" /> <img src="https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black" alt="DuckDB" />
 
-**⚙️ Data Engineering & Cloud**
+**⚙️ Lakehouse & Cloud**
 
-<img src="https://img.shields.io/badge/Microsoft%20Fabric-117865?style=for-the-badge" /> <img src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white" /> <img src="https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" /> <img src="https://img.shields.io/badge/Delta%20Lake-00ADD4?style=for-the-badge" /> <img src="https://img.shields.io/badge/ETL%20%2F%20ELT-0D1117?style=for-the-badge" /> <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" />
+<img src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white" alt="Databricks" /> <img src="https://img.shields.io/badge/Unity%20Catalog-1B3139?style=for-the-badge&logo=databricks&logoColor=FF3621" alt="Unity Catalog" /> <img src="https://img.shields.io/badge/Delta%20Lake-00ADD4?style=for-the-badge" alt="Delta Lake" /> <img src="https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="PySpark" /> <img src="https://img.shields.io/badge/Microsoft%20Fabric-117865?style=for-the-badge" alt="Microsoft Fabric" /> <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Google Cloud" />
 
-**🗄️ Languages & Databases**
+**📊 BI & Semantic Models**
 
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" /> <img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge" /> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+<img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge" alt="Power BI" /> <img src="https://img.shields.io/badge/DAX-F2C811?style=for-the-badge&labelColor=0D1117" alt="DAX" /> <img src="https://img.shields.io/badge/Power%20Query-217346?style=for-the-badge" alt="Power Query" /> <img src="https://img.shields.io/badge/Looker%20Studio-4285F4?style=for-the-badge&logo=looker&logoColor=white" alt="Looker Studio" />
 
-**🤖 Automation & Integration**
+**🐍 Languages & Databases**
 
-<img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" /> <img src="https://img.shields.io/badge/REST%20APIs-0D1117?style=for-the-badge" /> <img src="https://img.shields.io/badge/Apps%20Script-4285F4?style=for-the-badge&logo=google&logoColor=white" /> <img src="https://img.shields.io/badge/Webhooks-0D1117?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
 
-**💻 Analytical Apps & DevOps**
+**🔁 CI/CD, Orchestration & Automation**
 
-<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" /> <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" /> <img src="https://img.shields.io/badge/GeoJSON-0D1117?style=for-the-badge" /> <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" /> <img src="https://img.shields.io/badge/GitLab%20CI%2FCD-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white" />
+<img src="https://img.shields.io/badge/GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" /> <img src="https://img.shields.io/badge/GitLab%20CI%2FCD-FC6D26?style=for-the-badge&logo=gitlab&logoColor=white" alt="GitLab CI/CD" /> <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" /> <img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" alt="n8n" /> <img src="https://img.shields.io/badge/REST%20APIs-0D1117?style=for-the-badge" alt="REST APIs" /> <img src="https://img.shields.io/badge/Apps%20Script-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Apps Script" />
+
+**💻 Analytical Apps**
+
+<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" /> <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" /> <img src="https://img.shields.io/badge/GeoJSON-0D1117?style=for-the-badge" alt="GeoJSON" />
 
 ---
 
@@ -187,9 +281,11 @@ flowchart LR
 
 | Role | Organization | Period | Focus |
 |:---|:---|:---:|:---|
-| **Senior Data Analyst** | City Hall of Fortaleza | 08/2025 – Present | End-to-end data & geospatial analytics ecosystem · Microsoft Fabric · 10+ sources · React / Next.js BI apps |
-| **Administrative Process Analyst — BI & Analytics** | Unichristus | 12/2024 – 08/2025 | BI for Finance, HR & Sales · Python / Apps Script automation · TOTVS integrations |
-| **Data Analyst** | ALECE — Ceará Legislative Assembly | 04/2024 – 11/2024 | Operational dashboards · Power BI · KPI reporting workflows |
+| **Senior Analytics Engineer**<br/><sub>official title: Senior IT Analyst</sub> | City Hall of Fortaleza | 08/2025 – Present | Microsoft Fabric lakehouse unifying 10+ sources · reusable ingestion and modeling patterns · KPIs for 5 departments and 14 stakeholder groups · 80% less reporting effort |
+| **Administrative Process Analyst — BI & Analytics** | Unichristus | 12/2024 – 08/2025 | BI for Finance, HR & Sales · TOTVS ERP integrations · Python / Apps Script automation (2 h/day of manual work eliminated) |
+| **Data Analyst** | ALECE — Ceará Legislative Assembly | 04/2024 – 11/2024 | Power BI operational dashboards · validation and categorization rules (40% fewer information bottlenecks) |
+| **Data Analyst** | Javé Yirê Serviços | 04/2023 – 05/2024 | Conta Azul ERP data (payables, inventory, purchasing) modeled in Power BI · ~40% less manual data entry |
+| **BI Analyst** | Radiology Technicians' Union of Ceará | 11/2021 – 08/2022 | Financial reporting from CRM and spreadsheet data · ~70% less manual processing |
 
 ---
 
@@ -200,7 +296,9 @@ flowchart LR
 - 🎓 **Residency Program in Full Stack Development** — State University of Ceará *(2024 – 2025)*
 - 🎓 **Bachelor's Degree in Business Administration** — Federal University of Ceará *(2021 – 2025)*
 
-**Certifications:** Lakehouse with Microsoft Fabric (Microsoft) · Databricks with Spark (Xperiun) · Cloud Data Engineering (Xperiun) · Data Engineering on Google Cloud Platform (Coursera) · Google Data Analytics Specialization (Google)
+**Certifications:** Databricks with Spark (Xperiun, 2026) · Lakehouse with Microsoft Fabric (Microsoft, 2026) · Cloud Data Engineering (Xperiun, 2026) · Data Engineering on Google Cloud Platform (Coursera, 2026) · Google Data Analytics Specialization (Google, 2024)
+
+**Languages:** English, full professional proficiency (EF SET 85/100, C2) · Portuguese, native
 
 ---
 
@@ -225,11 +323,11 @@ flowchart LR
 
 ## 🤝 Let's Connect
 
-I'm open to **remote and international opportunities** in BI Development, Analytics Engineering, and Data Engineering. If your team needs someone who can own the full path, **from raw source to business decision**, let's talk.
+I'm open to **remote and international Analytics Engineering roles**. If your team needs someone who owns the path **from raw source to trusted metric**, with tests, documentation, and CI along the way, let's talk.
 
 <div align="center">
 
-<a href="https://linkedin.com/in/matheus2002ac"><img src="https://img.shields.io/badge/Connect%20on-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="https://linkedin.com/in/matheus2002ac"><img src="https://img.shields.io/badge/Connect%20on-LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"/></a>
 <a href="https://portfolio-matheuss.netlify.app"><img src="https://img.shields.io/badge/Explore%20my-Portfolio-F2C811?style=for-the-badge&logo=netlify&logoColor=black&labelColor=0D1117" alt="Portfolio"/></a>
 <a href="mailto:matheus2002ac@gmail.com"><img src="https://img.shields.io/badge/Send%20an-Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 
