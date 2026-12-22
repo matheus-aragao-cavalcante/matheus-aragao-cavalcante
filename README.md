@@ -9,10 +9,10 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:1B2838,100:F2C811&height=220&section=header&text=Matheus%20Arag%C3%A3o%20Cavalcante&fontSize=42&fontColor=FFFFFF&fontAlignY=36&animation=fadeIn&desc=Senior%20Analytics%20Engineer%20%E2%80%A2%20dbt%20%C2%B7%20Databricks%20%C2%B7%20Microsoft%20Fabric&descSize=18&descAlignY=56" width="100%" alt="Matheus Aragão Cavalcante, Senior Analytics Engineer" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,55:1B2838,100:F2C811&height=220&section=header&text=Matheus%20Arag%C3%A3o%20Cavalcante&fontSize=42&fontColor=FFFFFF&fontAlignY=36&animation=fadeIn&desc=Senior%20Analytics%20Engineer%20%E2%80%A2%20dbt%20%C2%B7%20Snowflake%20%C2%B7%20Databricks%20%C2%B7%20Microsoft%20Fabric&descSize=18&descAlignY=56" width="100%" alt="Matheus Aragão Cavalcante, Senior Analytics Engineer" />
 
 <a href="https://github.com/DenverCoder1/readme-typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=F2C811&center=true&vCenter=true&width=720&lines=Senior+Analytics+Engineer;Raw+data+%E2%86%92+tested+dbt+models+%E2%86%92+trusted+metrics;dbt+%E2%80%A2+Databricks+%E2%80%A2+Microsoft+Fabric+%E2%80%A2+SQL+%E2%80%A2+Python;Bronze+%E2%86%92+Silver+%E2%86%92+Gold+%E2%86%92+Business+Impact" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=F2C811&center=true&vCenter=true&width=720&lines=Senior+Analytics+Engineer;Raw+data+%E2%86%92+tested+dbt+models+%E2%86%92+trusted+metrics;dbt+%E2%80%A2+Snowflake+%E2%80%A2+Databricks+%E2%80%A2+Fabric+%E2%80%A2+SQL+%E2%80%A2+Python;Bronze+%E2%86%92+Silver+%E2%86%92+Gold+%E2%86%92+Business+Impact" alt="Typing SVG" />
 </a>
 
 <br/>
@@ -30,9 +30,9 @@
 
 I build the layer between **raw operational data** and **decisions people can trust**: data models that are tested, documented, and version-controlled.
 
-Across **4+ years** in data and BI roles, I have turned fragmented sources and manual workflows into governed analytical products. In my **current role** I consolidated **10+ operational sources** into a **Microsoft Fabric lakehouse** (Bronze → Silver → Gold with PySpark and SQL), defined reusable integration patterns, and modeled the KPIs behind **5 departments, 23 monitored initiatives, and 14 stakeholder groups**, cutting recurring reporting effort by **80%**. Before that, I built BI and automation for Finance, HR, and Sales on top of ERP (TOTVS, Conta Azul) and CRM data.
+Across **5+ years** in data and BI roles, I have turned fragmented sources and manual workflows into governed analytical products. In my **current role** I consolidated **10+ operational sources** into a **Microsoft Fabric lakehouse** (Bronze → Silver → Gold with PySpark and SQL), defined reusable integration patterns, and modeled the KPIs behind **5 departments, 23 monitored initiatives, and 14 stakeholder groups**, cutting recurring reporting effort by **80%**. Before that, I built ETL, BI, and automation for Finance, HR, and Sales on top of ERP (TOTVS, SAP, Conta Azul) and CRM data.
 
-My open-source work brings software-engineering discipline to analytics: **dbt** models with data tests, unit tests, and contracts; metrics defined once in a **semantic layer**; CI on every push; and the same models running on **DuckDB** locally and on **Databricks** (Unity Catalog, Delta Lake) in the cloud.
+My open-source work brings software-engineering discipline to analytics: **dbt** models with data tests, unit tests, and contracts; metrics defined once in a **semantic layer**; CI on every push; and models that build on **DuckDB** or **PostgreSQL** at zero cost, with **Snowflake** and **Databricks** (Unity Catalog, Delta Lake) as cloud targets.
 
 ```sql
 -- models/marts/whoami.sql  ·  grain: one row (me)
@@ -52,14 +52,14 @@ skills as (
 )
 
 select
-    'Matheus Aragão Cavalcante'                           as full_name,
-    'Senior Analytics Engineer'                           as role,
-    'dbt · Databricks · Microsoft Fabric · SQL · Python'  as core_stack,
-    'Raw sources → tested models → trusted metrics'       as focus,
-    'Postgraduate in Data Engineering & AI (Xperiun)'     as currently_learning,
-    'English (C2) · Portuguese (native)'                  as languages,
-    'Remote & international roles'                        as open_to,
-    count(distinct skills.skill_id)                       as skills_applied
+    'Matheus Aragão Cavalcante'                            as full_name,
+    'Senior Analytics Engineer'                            as role,
+    'dbt · Snowflake · Databricks · Fabric · SQL · Python' as core_stack,
+    'Raw sources → tested models → trusted metrics'        as focus,
+    'Postgraduate in Data Engineering & AI (Xperiun)'      as currently_learning,
+    'English (C2) · Portuguese (native)'                   as languages,
+    'Remote & international roles'                         as open_to,
+    count(distinct skills.skill_id)                        as skills_applied
 from experience
 inner join skills
     on experience.experience_id = skills.experience_id
@@ -91,7 +91,7 @@ models:
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| <img src="https://img.shields.io/badge/%E2%86%93%2080%25-Reporting%20Effort-3FB950?style=for-the-badge&labelColor=0D1117" alt="80% less recurring reporting effort" /> | <img src="https://img.shields.io/badge/10%2B-Sources%20Unified-3FB950?style=for-the-badge&labelColor=0D1117" alt="10+ operational sources unified in one lakehouse" /> | <img src="https://img.shields.io/badge/14-Stakeholder%20Groups-3FB950?style=for-the-badge&labelColor=0D1117" alt="14 stakeholder groups served" /> | <img src="https://img.shields.io/badge/%E2%86%93%2060%25-Manual%20Process%20Steps-3FB950?style=for-the-badge&labelColor=0D1117" alt="60% fewer manual process steps (BPMN process redesign at Unichristus)" /> |
+| <img src="https://img.shields.io/badge/%E2%86%93%2080%25-Reporting%20Effort-3FB950?style=for-the-badge&labelColor=0D1117" alt="80% less recurring reporting effort" /> | <img src="https://img.shields.io/badge/10%2B-Sources%20Unified-3FB950?style=for-the-badge&labelColor=0D1117" alt="10+ operational sources unified in one lakehouse" /> | <img src="https://img.shields.io/badge/%E2%86%91%2090%25-Working--Hours%20Accuracy-3FB950?style=for-the-badge&labelColor=0D1117" alt="90% improvement in working-hours data accuracy (automated pipeline at Unichristus)" /> | <img src="https://img.shields.io/badge/%E2%86%93%2060%25-Manual%20Process%20Steps-3FB950?style=for-the-badge&labelColor=0D1117" alt="60% fewer manual process steps (BPMN process redesign at Unichristus)" /> |
 
 </div>
 
@@ -103,7 +103,7 @@ models:
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=15&duration=1800&pause=600&color=3FB950&background=0D1117&multiline=true&repeat=true&width=760&height=230&lines=%24+git+push+origin+main;%5BLINT%5D+++ruff+%2B+pytest+on+the+Python+extractors+%E2%9C%93;%5BDATA%5D+++deterministic+synthetic+sources+%E2%9C%93;%5BBRONZE%5D+dbt+run-operation+stage_landing+%E2%9C%93;%5BBUILD%5D++dbt+build+--target+ci+%28DuckDB%29+%E2%9C%93;%5BCOMPAT%5D+compile+for+Databricks+%2B+sqlglot+parse+%E2%9C%93;%3E%3E+All+checks+passed+%7C+dbt+docs+artifact+uploaded" alt="Terminal animation of the CI pipeline: lint, synthetic data, dbt build on DuckDB, Databricks compile check" />
 
-<sub>The GitHub Actions pipeline shared by my three open-source dbt projects.</sub>
+<sub>The GitHub Actions pipeline behind the three projects detailed below.</sub>
 
 </div>
 
@@ -111,7 +111,7 @@ models:
 
 ## 🚀 Featured Projects
 
-> **Three open-source repos, one architecture.** Each one rebuilds, with dbt on Databricks, a kind of source I work with in real jobs: an **application database**, an **ERP**, and a **CRM**. Every company and record in them is fictional and generated synthetically.
+> **Ten open-source dbt repos.** The first three share one architecture and rebuild, with dbt on Databricks, the kinds of source I work with in real jobs: an **application database**, an **ERP**, and a **CRM**. The [other seven](#-more-open-source-dbt-projects) each solve one specific problem on Snowflake, Databricks, PostgreSQL, or Power BI. Every company and record in them is fictional and generated synthetically.
 
 ### 📱 Product Analytics · PostgreSQL → dbt → Databricks
 
@@ -182,7 +182,7 @@ flowchart LR
 
 ---
 
-### 🧰 What all three repos ship with
+### 🧰 What these three repos ship with
 
 | Layer | What it shows |
 |:---|:---|
@@ -192,6 +192,22 @@ flowchart LR
 | 📏 **Metrics** | MetricFlow semantic models and metrics, plus a metric catalog in plain business language |
 | ⚙️ **Runtime** | DuckDB for local development and CI at zero cost · Databricks Free Edition (Unity Catalog, Delta Lake) as the cloud target |
 | 🚀 **CI/CD** | GitHub Actions on every push · Databricks Asset Bundle job for orchestration |
+
+---
+
+### 📚 More open-source dbt projects
+
+| Project | What it solves | Stack |
+|:---|:---|:---|
+| [**Hotel Revenue Analytics**](https://github.com/matheus-aragao-cavalcante/hotel-revenue-analytics-dbt) | One `metrics.yml` generates the semantic layers for MetricFlow, Snowflake, Databricks, and Power BI, so RevPAR has one definition everywhere | dbt · PostgreSQL · DuckDB |
+| [**Semantic Model as Code**](https://github.com/matheus-aragao-cavalcante/semantic-model-as-code-powerbi-dbt) | A Power BI model in PBIP/TMDL, reviewed in pull requests and checked in CI by a linter with 27 rules | dbt · Power BI · DAX |
+| [**Usage Billing Reconciliation**](https://github.com/matheus-aragao-cavalcante/usage-billing-postgres-dbt) | Prices 346K usage events with temporal price keys and matches them to invoices; finds $28.7K of net leakage | dbt · PostgreSQL 18 |
+| [**Manufacturing OEE**](https://github.com/matheus-aragao-cavalcante/manufacturing-oee-dbt-databricks) | Assigns every lost production hour to a cause, with OEE defined as a Unity Catalog metric view | dbt · Databricks · Lakeflow |
+| [**Marketplace Analytics**](https://github.com/matheus-aragao-cavalcante/marketplace-analytics-dbt-snowflake) | Applies the fee and seller tier valid on each order date; surfaces a 36.6% refund rate hidden behind a 5% total | dbt · Snowflake |
+| [**Warehouse FinOps**](https://github.com/matheus-aragao-cavalcante/warehouse-finops-dbt-snowflake) | Turns hourly metering into a daily review queue of idle compute, ranked by idle credits | dbt · Snowflake |
+| [**Payments Reconciliation**](https://github.com/matheus-aragao-cavalcante/payments-reconciliation-dbt-snowflake) | Matches payouts to bank entries through late corrections and voids; replaying a batch gives the same answer | dbt · Snowflake |
+
+<sub>All figures come from synthetic datasets. Snowflake and Databricks are deployment targets; CI builds on DuckDB or PostgreSQL.</sub>
 
 ---
 
@@ -257,7 +273,7 @@ Most Brazilian online stores push every payment through one gateway, yet each ga
 
 **⚙️ Lakehouse & Cloud**
 
-<img src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white" alt="Databricks" /> <img src="https://img.shields.io/badge/Unity%20Catalog-1B3139?style=for-the-badge&logo=databricks&logoColor=FF3621" alt="Unity Catalog" /> <img src="https://img.shields.io/badge/Delta%20Lake-00ADD4?style=for-the-badge" alt="Delta Lake" /> <img src="https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="PySpark" /> <img src="https://img.shields.io/badge/Microsoft%20Fabric-117865?style=for-the-badge" alt="Microsoft Fabric" /> <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Google Cloud" />
+<img src="https://img.shields.io/badge/Snowflake-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white" alt="Snowflake" /> <img src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&logo=databricks&logoColor=white" alt="Databricks" /> <img src="https://img.shields.io/badge/Unity%20Catalog-1B3139?style=for-the-badge&logo=databricks&logoColor=FF3621" alt="Unity Catalog" /> <img src="https://img.shields.io/badge/Delta%20Lake-00ADD4?style=for-the-badge" alt="Delta Lake" /> <img src="https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&logo=apachespark&logoColor=white" alt="PySpark" /> <img src="https://img.shields.io/badge/Microsoft%20Fabric-117865?style=for-the-badge" alt="Microsoft Fabric" /> <img src="https://img.shields.io/badge/Google%20Cloud-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Google Cloud" />
 
 **📊 BI & Semantic Models**
 
@@ -283,8 +299,9 @@ Most Brazilian online stores push every payment through one gateway, yet each ga
 |:---|:---|:---:|:---|
 | **Senior Analytics Engineer**<br/><sub>official title: Senior IT Analyst</sub> | City Hall of Fortaleza | 08/2025 – Present | Microsoft Fabric lakehouse unifying 10+ sources · reusable ingestion and modeling patterns · KPIs for 5 departments and 14 stakeholder groups · 80% less reporting effort |
 | **Administrative Process Analyst — BI & Analytics** | Unichristus | 12/2024 – 08/2025 | BI for Finance, HR & Sales · TOTVS ERP integrations · Python / Apps Script automation (2 h/day of manual work eliminated) |
-| **Data Analyst** | ALECE | 04/2024 – 11/2024 | Power BI operational dashboards · validation and categorization rules (40% fewer information bottlenecks) |
+| **Data Analyst** | ALECE | 05/2024 – 11/2024 | Power BI operational dashboards · validation and categorization rules (40% fewer information bottlenecks) |
 | **Data Analyst** | Javé Yirê Serviços | 04/2023 – 05/2024 | Conta Azul ERP data (payables, inventory, purchasing) modeled in Power BI · ~40% less manual data entry |
+| **Data Analyst — BI & Data Integration** | Confidential Company (NDA) | 08/2022 – 04/2023 | ETL across TOTVS, SAP, and other ERPs into standardized datasets · ~70% less manual consolidation · 80% less data preparation time |
 | **BI Analyst** | Radiology Technicians' Union of Ceará | 11/2021 – 08/2022 | Financial reporting from CRM and spreadsheet data · ~70% less manual processing |
 
 ---
