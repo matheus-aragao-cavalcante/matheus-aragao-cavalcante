@@ -17,7 +17,7 @@
 
 <br/>
 
-<a href="https://linkedin.com/in/matheus2002ac"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"/></a>
+<a href="https://linkedin.com/in/matheusaragaocavalcante"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"/></a>
 <a href="https://portfolio-matheuss.netlify.app"><img src="https://img.shields.io/badge/Portfolio-F2C811?style=for-the-badge&logo=netlify&logoColor=black" alt="Portfolio"/></a>
 <a href="mailto:matheus2002ac@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 <img src="https://komarev.com/ghpvc/?username=matheus-aragao-cavalcante&color=F2C811&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile views"/>
@@ -344,7 +344,7 @@ I'm open to **remote and international Analytics Engineering roles**. If your te
 
 <div align="center">
 
-<a href="https://linkedin.com/in/matheus2002ac"><img src="https://img.shields.io/badge/Connect%20on-LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"/></a>
+<a href="https://linkedin.com/in/matheusaragaocavalcante"><img src="https://img.shields.io/badge/Connect%20on-LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"/></a>
 <a href="https://portfolio-matheuss.netlify.app"><img src="https://img.shields.io/badge/Explore%20my-Portfolio-F2C811?style=for-the-badge&logo=netlify&logoColor=black&labelColor=0D1117" alt="Portfolio"/></a>
 <a href="mailto:matheus2002ac@gmail.com"><img src="https://img.shields.io/badge/Send%20an-Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 
