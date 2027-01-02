@@ -87,7 +87,7 @@ models:
 
 <div align="center">
 
-<img src="./assets/bi-dashboard.svg" width="100%" alt="Animated BI dashboard - Operations Performance" />
+<img src="./assets/bi-dashboard.svg" width="100%" alt="Impact overview: monthly manual reporting effort from 20 hours to 1 hour, about 2 hours of manual timekeeping work eliminated per day, 10+ data sources, 14 stakeholder groups, 23 operational initiatives" />
 
 | | | | |
 |:---:|:---:|:---:|:---:|
