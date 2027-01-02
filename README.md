@@ -30,7 +30,7 @@
 
 I build the layer between **raw operational data** and **decisions people can trust**: data models that are tested, documented, and version-controlled.
 
-Across **5+ years** in data and BI roles, I have turned fragmented sources and manual workflows into governed analytical products. In my **current role** I consolidated **10+ operational sources** into a **Microsoft Fabric lakehouse** (Bronze → Silver → Gold with PySpark and SQL), defined reusable integration patterns, and modeled the KPIs behind **5 departments, 23 monitored initiatives, and 14 stakeholder groups**, cutting recurring reporting effort by **80%**. Before that, I built ETL, BI, and automation for Finance, HR, and Sales on top of ERP (TOTVS, SAP, Conta Azul) and CRM data.
+Across **5+ years** in data and BI roles, I have turned fragmented sources and manual workflows into governed analytical products. In my **current role** I consolidated **10+ operational sources** into a **Microsoft Fabric lakehouse** (Bronze → Silver → Gold with PySpark and SQL), defined reusable integration patterns, and modeled the KPIs behind **5 departments, 23 monitored initiatives, and 14 stakeholder groups**, reducing monthly manual reporting effort from approximately **20 hours to 1 hour**. Before that, I built ETL, BI, and automation for Finance, HR, and Sales on top of ERP (TOTVS, SAP, Conta Azul) and CRM data.
 
 My open-source work brings software-engineering discipline to analytics: **dbt** models with data tests, unit tests, and contracts; metrics defined once in a **semantic layer**; CI on every push; and models that build on **DuckDB** or **PostgreSQL** at zero cost, with **Snowflake** and **Databricks** (Unity Catalog, Delta Lake) as cloud targets.
 
@@ -91,7 +91,7 @@ models:
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| <img src="https://img.shields.io/badge/%E2%86%93%2080%25-Reporting%20Effort-3FB950?style=for-the-badge&labelColor=0D1117" alt="80% less recurring reporting effort" /> | <img src="https://img.shields.io/badge/10%2B-Sources%20Unified-3FB950?style=for-the-badge&labelColor=0D1117" alt="10+ operational sources unified in one lakehouse" /> | <img src="https://img.shields.io/badge/%E2%86%91%2090%25-Working--Hours%20Accuracy-3FB950?style=for-the-badge&labelColor=0D1117" alt="90% improvement in working-hours data accuracy (automated pipeline at Unichristus)" /> | <img src="https://img.shields.io/badge/%E2%86%93%2060%25-Manual%20Process%20Steps-3FB950?style=for-the-badge&labelColor=0D1117" alt="60% fewer manual process steps (BPMN process redesign at Unichristus)" /> |
+| <img src="https://img.shields.io/badge/20h%20%E2%86%92%201h-Monthly%20Reporting%20Effort-3FB950?style=for-the-badge&labelColor=0D1117" alt="Monthly manual reporting effort reduced from approximately 20 hours to 1 hour" /> | <img src="https://img.shields.io/badge/10%2B-Sources%20Unified-3FB950?style=for-the-badge&labelColor=0D1117" alt="10+ operational sources unified in one lakehouse" /> | <img src="https://img.shields.io/badge/~2h%2Fday-Manual%20Processing%20Eliminated-3FB950?style=for-the-badge&labelColor=0D1117" alt="Approximately 2 hours of manual processing per day eliminated (API-based pipeline at Unichristus)" /> | <img src="https://img.shields.io/badge/40%2B-Reporting%20Cycles-3FB950?style=for-the-badge&labelColor=0D1117" alt="TOTVS commercial analyses across 40+ reporting cycles at Unichristus" /> |
 
 </div>
 
@@ -215,7 +215,7 @@ flowchart LR
 
 The production platform behind my current role: an end-to-end **Microsoft Fabric** lakehouse that integrates **10+ heterogeneous sources** (REST APIs, Apps Script endpoints, Azure APIs, and spreadsheets) and processes them with **PySpark** and **SQL** across a **Medallion Architecture**, delivering governed, analysis-ready datasets.
 
-- 📉 **80% less** recurring reporting effort
+- 📉 Monthly manual reporting effort reduced from approximately **20 hours to 1 hour**
 - 🧱 Standardized, reusable ingestion and modeling patterns from Bronze to Gold
 - 🗺️ Serves Power BI semantic models, APIs, and GeoJSON geospatial apps for 14 stakeholder groups
 
@@ -295,11 +295,44 @@ Most Brazilian online stores push every payment through one gateway, yet each ga
 
 ## 💼 Experience
 
+### Senior Analytics Engineer
+
+**City Hall of Fortaleza** · 08/2025 – Present<br/>
+<sub>official title: Senior IT Analyst</sub>
+
+- Designed and evolved an end-to-end data and geospatial analytics platform on Microsoft Fabric, integrating 10+ heterogeneous data sources across operational systems, REST APIs, spreadsheets, and cloud sources into governed medallion lakehouse datasets serving 14 stakeholder groups.
+- Engineered reusable ETL/ELT pipelines using SQL, Python, PySpark, Azure Data Factory, and PostgreSQL, reducing monthly manual reporting effort from approximately 20 hours to 1 hour.
+- Built reusable analytical datasets and Power BI semantic models, translating business and software development requirements into standardized KPIs across 23 operational initiatives.
+- Modularized data transformations using dbt, Databricks, and Snowflake, improving model maintainability and traceability between source systems, transformation logic, and business KPIs.
+
+**Skills:** SQL · Python · PySpark · Microsoft Fabric · Data Modeling · Semantic Models · Power BI · DAX · Power Query · ETL/ELT · PostgreSQL · REST APIs · Git · GeoJSON · dbt · Databricks · Snowflake · React · Next.js · Azure Data Factory
+
+### Business Intelligence Analyst
+
+**Unichristus** · 12/2024 – 08/2025
+
+- Developed ETL pipelines integrating fragmented data across 6 business areas into standardized analytical datasets, reusable data models, and consistent KPI definitions.
+- Designed analytical models for revenue, cost, payback, and workforce metrics, delivering financial analytics for 20+ stakeholders, HR dashboards supporting 100+ hires, and TOTVS commercial analyses across 40+ reporting cycles.
+- Engineered an API-based data ingestion pipeline using Python, Google Sheets, and Apps Script, replacing manual timekeeping transcription and eliminating approximately 2 hours of manual processing per day.
+- Integrated TOTVS ERP with operational systems and redesigned BPMN workflows across enrollment, customer reception, and telephone sales, translating business processes into integrated digital solutions.
+
+**Skills:** SQL · Python · Data Modeling · ETL · Looker Studio · TOTVS ERP · REST APIs · Apps Script · Google Sheets · BPMN
+
+### Data Analyst
+
+**ALECE** · 05/2024 – 11/2024
+
+- Built analytical models and operational dashboards using Power BI, Excel, and Google Sheets, enabling leadership to monitor 20+ weekly agendas, operational priorities, and demand backlogs.
+- Implemented standardized data collection, transformation, and validation workflows, replacing manual sequential processing with near-real-time visibility into incoming requests and delivery status.
+- Structured fragmented operational records into standardized analytical datasets, establishing data quality rules for filtering, categorization, validation, and recurring management reporting.
+- Redesigned manual information management workflows into repeatable data processing and reporting routines, reducing operational dependencies on manual consolidation and improving information availability for decision-makers.
+
+**Skills:** Power BI · DAX · Data Modeling · Data Quality · ETL · Excel · KPI Reporting · Operational Analytics
+
+### Earlier roles
+
 | Role | Organization | Period | Focus |
 |:---|:---|:---:|:---|
-| **Senior Analytics Engineer**<br/><sub>official title: Senior IT Analyst</sub> | City Hall of Fortaleza | 08/2025 – Present | Microsoft Fabric lakehouse unifying 10+ sources · reusable ingestion and modeling patterns · KPIs for 5 departments and 14 stakeholder groups · 80% less reporting effort |
-| **Administrative Process Analyst — BI & Analytics** | Unichristus | 12/2024 – 08/2025 | BI for Finance, HR & Sales · TOTVS ERP integrations · Python / Apps Script automation (2 h/day of manual work eliminated) |
-| **Data Analyst** | ALECE | 05/2024 – 11/2024 | Power BI operational dashboards · validation and categorization rules (40% fewer information bottlenecks) |
 | **Data Analyst** | Javé Yirê Serviços | 04/2023 – 05/2024 | Conta Azul ERP data (payables, inventory, purchasing) modeled in Power BI · ~40% less manual data entry |
 | **Data Analyst — BI & Data Integration** | Confidential Company (NDA) | 08/2022 – 04/2023 | ETL across TOTVS, SAP, and other ERPs into standardized datasets · ~70% less manual consolidation · 80% less data preparation time |
 | **BI Analyst** | Radiology Technicians' Union of Ceará | 11/2021 – 08/2022 | Financial reporting from CRM and spreadsheet data · ~70% less manual processing |
